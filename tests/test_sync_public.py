@@ -49,3 +49,18 @@ def test_prune_does_nothing_without_public_list(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "OUT", out)
     assert sp.prune({"stat": []}) == 0
     assert (out / "2026111000").exists()
+
+
+def test_remote_tip_asks_without_fetching(tmp_path, monkeypatch):
+    """変更の確認は ls-remote（取得しない）。ブランチが無い・失敗は None。"""
+    pub, tip = _repo(tmp_path)
+    branch = subprocess.run(["git", "branch", "--show-current"], cwd=pub, capture_output=True, text=True).stdout.strip()
+    work = tmp_path / "work"
+    work.mkdir()
+    _git(work, "init", "-q")
+    monkeypatch.setattr(sp, "ROOT", work)
+    assert sp.remote_tip(str(pub), branch) == tip
+    assert not (work / ".git" / "FETCH_HEAD").exists()                 # 取得していない
+    assert sp.remote_tip(str(pub), "no-such-branch") is None
+    assert sp.remote_tip(str(tmp_path / "missing"), branch) is None
+

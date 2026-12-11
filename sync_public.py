@@ -55,6 +55,14 @@ def fetch_tip(remote, branch):
     return git("rev-parse", "FETCH_HEAD").strip()
 
 
+def remote_tip(remote, branch):
+    """公開ブランチの先頭コミットを、取得せずに問い合わせる（git ls-remote。ディスクに書かない）。無い・失敗なら None。"""
+    r = subprocess.run(["git", "ls-remote", remote, f"refs/heads/{branch}"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip():
+        return None
+    return r.stdout.split()[0]
+
+
 def ls_dirs(tip, path):
     """tip の path 直下のサブディレクトリ名（無ければ空）。"""
     r = subprocess.run(["git", "ls-tree", "-d", "--name-only", f"{tip}:{path}"], cwd=ROOT, capture_output=True)
@@ -149,7 +157,7 @@ def main():
     a = ap.parse_args()
     tip = None
     for k in range(4):                      # スリープ復帰直後はネットワーク未接続のことがあるので20秒おきに最大4回
-        tip = fetch_tip(a.remote, a.branch)
+        tip = remote_tip(a.remote, a.branch)        # 先頭コミットの問い合わせだけ（変更が無いときは取得しない＝ディスクに書かない）
         if tip is not None:
             break
         if k < 3:
@@ -161,6 +169,10 @@ def main():
     if tip == last and not a.force and not a.prune_only:
         log("公開側に変更はありません")
         return 0
+    tip = fetch_tip(a.remote, a.branch)             # 変更があるときだけ取得（差分だけ・手元の .git に入る）
+    if tip is None:
+        log("公開ブランチを取得できません（ネットワークを確認）")
+        return 1
     OUT.mkdir(exist_ok=True)
     if a.prune_only:
         public = {"stat": sorted(i for i in ls_dirs(tip, "charts") if INIT_RE.fullmatch(i))}

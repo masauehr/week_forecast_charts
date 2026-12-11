@@ -172,6 +172,7 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 | 2026-11-14 | 新規作成（計画・ドキュメントのみ） |
 | 2026-11-14 | 名称を extended_range_charts から week_forecast_charts（週間〜季節）に変更 |
 | 2026-11-14 | JMBSC有料配信を調査（週間/2週間・1か月/6か月アンサンブルGPVあり・約27,000円/月＋開設50,000円・FTP put型）。ECMWFで作った処理を気象庁モデルへ適用する差分表を追記。Range取得は並列化が必須と実測 |
+| 2026-12-11 | **ローカル同期のディスク書き込みを減らした・`.git` の肥大を解消した**: 変更の確認を `git ls-remote`（取得しない）にした（変更がないときは `fetch` もしない）。取り込みは元から「差分の `fetch --depth 1` ＋ `git archive` で足りない初期値だけ展開」で、これは維持（一時クローンにはしない）。`.git` が約5.9GBに膨らんでいたのは `--depth 1` の取得のたびに `.git/shallow`（65件）と `origin/gh-pages` の reflog に過去の先頭コミットが溜まったため。`shallow` を先頭1件にして reflog を消し `git gc --prune=now` で約0.46GBになった（`disk_care/trim_git.py`）。取得のたびに再び溜まるので、定期的な整理が要る |
 
 ## 実装状況（2026-11-14）
 - 取得 `fetch_ens.py`・平年値 `climatology.py`・統計 `stats.py`・描画 `charts.py`・CLI `make_charts.py`。テスト9件。
