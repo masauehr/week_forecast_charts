@@ -1,0 +1,1346 @@
+{
+ "updated": "2026-12-12T09:23Z",
+ "inits": [
+  {
+   "init": "2026121200",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026121200_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121200_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121200",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026121112",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026121112_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121112_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121112",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026121100",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026121100_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121100_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121100",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026121012",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026121012_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121012_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121012",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026121000",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026121000_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026121000_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026121000",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026120912",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026120912_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120912_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120912",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026120900",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026120900_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120900_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120900",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  },
+  {
+   "init": "2026120812",
+   "files": [
+    {
+     "name": "ecmwf-ens_2026120812_c1_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c1_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c1",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c1_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c1_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c1",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f168_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f168_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 168,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f240_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f240_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 240,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f336_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c2_f336_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c2",
+     "kind": "step",
+     "value": 336,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3high_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3high_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3high_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3high_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3high",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3low_p1_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3low_p1_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 1,
+     "region": "nh"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3low_p2_asia.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "asia"
+    },
+    {
+     "name": "ecmwf-ens_2026120812_c3low_p2_nh.png",
+     "model": "ecmwf-ens",
+     "init": "2026120812",
+     "chart": "c3low",
+     "kind": "period",
+     "value": 2,
+     "region": "nh"
+    }
+   ]
+  }
+ ],
+ "legal": {
+  "source": "ECMWF Open Data (IFS ENS), licensed under CC BY 4.0. © ECMWF. Modified: the data were statistically processed into charts. ECMWF does not accept any liability for any error or omission in the data.",
+  "climatology": "NCEP/NCAR Reanalysis daily long-term mean 1991-2020 (NOAA PSL)",
+  "disclaimer": "アンサンブル統計に基づく傾向であり、気象庁をはじめ、いかなる国・機関の公式予報でもありません。防災に関わる判断には気象庁の情報を使ってください。"
+ }
+}
