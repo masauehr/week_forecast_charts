@@ -205,3 +205,5 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 | 2026-11-20 | 地域の設定ファイル（region_config.json）で天気図の「沖縄周辺」を別の地域（九州・関東など9地域の設定例つき）に入れ替えられるようにした（nwp_chart_web と同じ仕組み。地域・地域ボタンは増やさない）。重点域に日本全国の名前を追加 |
 
 - **2026-11-24 「いかなる国・機関の公式予報でもない」旨の注意書きを追加**（nwp_chart_web と同じ文言）: ①天気図の画面上部の出典表示（標準版 `maps_web/app.js`・画用紙版 `maps_web/board/board.js`）の先頭に太字で「本サイトの図は、数値予報モデルのデータを加工した参考図であり、いかなる国・機関の公式予報でもありません。」 ②天気図PNGの下の帯の右端に「公式予報ではありません」（`mean_charts.render_chart`。**この日以降に作る画像から**） ③天気図の免責文（`maps_manifest.DISCLAIMER`）・統計図の免責（`publish.py`）・統計図PNGの下端文（`charts.py`）を「いかなる国・機関の公式予報でもありません」に拡張 ④統計図ページ（`web/index.html`）の上部に注意書きを追加。
+
+- **2026-12-14 Actions の日本語フォント手順を堅牢化**: ランナー内蔵の Microsoft apt リポジトリが一時的に 403 を返し `apt-get update` が失敗して ens の build が止まった（作図前）。`apt-get update` の失敗を無視する形にした（`maps-model.yml`・`update.yml`。インストール自体が失敗すれば従来どおり止まる）。
