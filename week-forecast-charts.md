@@ -207,3 +207,5 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 - **2026-11-24 「いかなる国・機関の公式予報でもない」旨の注意書きを追加**（nwp_chart_web と同じ文言）: ①天気図の画面上部の出典表示（標準版 `maps_web/app.js`・画用紙版 `maps_web/board/board.js`）の先頭に太字で「本サイトの図は、数値予報モデルのデータを加工した参考図であり、いかなる国・機関の公式予報でもありません。」 ②天気図PNGの下の帯の右端に「公式予報ではありません」（`mean_charts.render_chart`。**この日以降に作る画像から**） ③天気図の免責文（`maps_manifest.DISCLAIMER`）・統計図の免責（`publish.py`）・統計図PNGの下端文（`charts.py`）を「いかなる国・機関の公式予報でもありません」に拡張 ④統計図ページ（`web/index.html`）の上部に注意書きを追加。
 
 - **2026-12-14 Actions の日本語フォント手順を堅牢化**: ランナー内蔵の Microsoft apt リポジトリが一時的に 403 を返し `apt-get update` が失敗して ens の build が止まった（作図前）。`apt-get update` の失敗を無視する形にした（`maps-model.yml`・`update.yml`。インストール自体が失敗すれば従来どおり止まる）。
+
+- **2026-12-15 定期実行の通信を 16:50〜19:30 は止める**: 通勤で Mac のネットワークが切れる時間帯のため。launchd の `sync`・`gsm`・`availability` が何もせず終了する（`quiet_hours.py`・毎日）。手動実行と画面の「同期」ボタンは時間帯に関係なく動く。GitHub Actions はクラウド側なので変更なし。plist の再登録は不要。時間帯は `quiet_hours.py` の `QUIET_START`・`QUIET_END` で変える。
