@@ -193,8 +193,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import quiet_hours
-    if quiet_hours.skip_now():
-        print("停止時間帯（通勤中）のため何もしません", flush=True)
-        raise SystemExit(0)
     sys.exit(main())

@@ -119,10 +119,6 @@ def report():
 
 
 if __name__ == "__main__":
-    import quiet_hours
-    if quiet_hours.skip_now():
-        print("停止時間帯（通勤中）のため何もしません", flush=True)
-        raise SystemExit(0)
     ap = argparse.ArgumentParser(description="ENS の初期値が揃う時刻を実測して記録する")
     ap.add_argument("--report", action="store_true", help="記録を集計して表示する")
     a = ap.parse_args()
