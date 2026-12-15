@@ -32,6 +32,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; WeekToSeason/0.1)"}
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data" / "ecmwf_ens"
 WORKERS = 10               # 並列Range取得の既定数（配信側の同時接続上限に配慮して抑える）
 MAX_STEP = 360             # ENS 00/12UTC の最大予報時間[h]
+RETRY_WAITS = (5, 15, 30, 60, 90)   # 配信側の一時的な 401・切断を待つ間隔[秒]
 
 # 取り扱う変数: 名前 -> (index の param, levtype, levelist or None, pygrib の shortName, pygrib の level)
 VARS = {
@@ -84,8 +85,17 @@ def find_latest_complete(max_step: int = MAX_STEP, days_back: int = 3):
 
 # ------------------------------------------------------------------ 索引 → バイト範囲
 def read_index(init: datetime, step: int):
-    r = requests.get(base_url(init, step) + ".index", headers=HEADERS, timeout=60)
-    r.raise_for_status()
+    for wait in (*RETRY_WAITS, None):
+        try:
+            r = requests.get(base_url(init, step) + ".index", headers=HEADERS, timeout=60)
+            r.raise_for_status()
+            break
+        except requests.RequestException as e:
+            status = getattr(e.response, "status_code", None)
+            if wait is None or status == 404:        # 404 はまだ配信されていないので待たない
+                raise
+            print(f"  索引の取得に失敗（{wait}秒後に再試行） f{step:03d}: {e}", flush=True)
+            time.sleep(wait)
     return [json.loads(line) for line in r.text.splitlines() if line.strip()]
 
 
@@ -119,16 +129,16 @@ def merge_ranges(ranges):
 
 def _get_range(url: str, off: int, ln: int) -> bytes:
     hdr = dict(HEADERS, Range=f"bytes={off}-{off + ln - 1}")
-    for attempt in range(4):
+    for wait in (*RETRY_WAITS, None):
         try:
             r = requests.get(url, headers=hdr, timeout=120)
             if r.status_code in (200, 206) and len(r.content) == ln:
                 return r.content
             raise requests.RequestException(f"HTTP {r.status_code} len={len(r.content)}")
         except requests.RequestException:
-            if attempt == 3:
+            if wait is None:
                 raise
-            time.sleep(2 * (attempt + 1))
+            time.sleep(wait)
 
 
 def step_path(init: datetime, step: int, name: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
