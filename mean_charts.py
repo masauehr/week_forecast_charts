@@ -499,29 +499,11 @@ def chart_z500(ax, V, F, ctx):
 
 
 # ジェット図の気圧面ごとの設定: gh=等高度線の範囲[m]（120m毎・600m毎に太線）、spd=風速の塗りの区切り[kt]
+# ジェット図の高度の等値線の範囲[m]
 _JET = {
-    300: dict(gh=(8400, 10000), spd=[60, 80, 100, 120, 140, 160, 180, 200, 1000]),
-    200: dict(gh=(10800, 12600), spd=[60, 80, 100, 120, 140, 160, 180, 200, 1000]),
+    300: dict(gh=(8400, 10000)),
+    200: dict(gh=(10800, 12600)),
 }
-
-
-def _chart_jet(ax, V, F, ctx, plev):
-    """ジェット図（風速の塗り・気温・高度・風）。plev=300 / 200 / 100hPa"""
-    d = F["p"][plev]
-    V.set_level(F, plev)
-    spd = np.hypot(d["u"], d["v"]) * KT
-    lv = _JET[plev]["spd"]
-    cols = ["#fffbd0", "#fff6a0", "#fff070", "#ffe940", "#ffdd1a", "#ffd000", "#ffc400", "#ffb800"]
-    fill(ax, V, spd, lv, cols)
-    lines(ax, V, d["t"], np.arange(-90, 0, 3), color="red", lw=0.9, label_levels=list(range(-90, 0, 9)),
-          fmt="%d", fs=8)
-    g0, g1 = _JET[plev]["gh"]
-    lines(ax, V, d["gh"], np.arange(g0, g1, 120), major=list(range(g0, g1, 600)),
-          fmt="%d", fs=8)
-    barbs(ax, V, d["u"], d["v"], "#1a237e")
-    ctx["title"] = f"ISTAC{plev},Z{plev},T{plev},Wind{plev}"
-    legend_box(ax, [(c, None, None) for c in cols[:8]],
-               [str(x) for x in lv[:-1]] + [""])
 
 
 def jet_axis(ax, V, d, vmin=80, color="#c00000"):
@@ -566,7 +548,30 @@ def jet_axis(ax, V, d, vmin=80, color="#c00000"):
 
 
 def chart_jet300(ax, V, F, ctx):
-    _chart_jet(ax, V, F, ctx, 300)
+    """300hPa: -30℃以下の寒気を青紫、100kt以上の風速を200hPaと同じ暖色で塗る。
+    気温は-30℃が紫の太線・その他は6℃毎の青破線、等風速線は60ktから20kt毎、ほかに高度・風・ジェット軸。"""
+    d = F["p"][300]
+    V.set_level(F, 300)
+    spd = np.hypot(d["u"], d["v"]) * KT
+    t = d["t"]
+    cold = ["#b7a9e6", "#b4c8f4", "#c4dbf8", "#d3eafd"]          # -48未満 / -42 / -36 / -30℃まで
+    warm = ["#ffab3d", "#ff7f2a", "#ee4f2e", "#b81d45"]          # 100 / 120 / 140 / 160kt以上
+    fill(ax, V, t, [-90, -48, -42, -36, -30], cold)
+    fill(ax, V, spd, [100, 120, 140, 160, 1000], warm, zorder=1.5)  # 強風域は気温の塗りより上
+    iso = [60, 80, 100, 120, 140, 160]
+    lines(ax, V, spd, iso, color="#c25e00", lw=1.0, label_levels=iso)
+    tl = list(range(-66, -17, 6))
+    lines(ax, V, t, tl, color="#0b3cc1", lw=0.9, ls="--", label_levels=tl, fs=9)
+    lines(ax, V, t, [-30], color="#7a00b8", lw=3.0, label_levels=[-30], fs=11)
+    g0, g1 = _JET[300]["gh"]
+    lines(ax, V, d["gh"], np.arange(g0, g1, 120), major=list(range(g0, g1, 600)),
+          lw=0.9, lw_major=1.8, label_levels=list(range(g0, g1, 240)))
+    barbs(ax, V, d["u"], d["v"], "#555555", lw=0.55, length=4.6)
+    jet_axis(ax, V, d, vmin=60)
+    ctx["title"] = "Z300,T300,Wind300,JetAxis"
+    # 凡例は気温（左）と風速（右）を分ける
+    legend_box(ax, [(c, None, None) for c in cold], ["", "-48", "-42", "-36", "-30℃"], rect=(0.462, 0.008, 0.262, 0.078))
+    legend_box(ax, [(c, None, None) for c in warm], ["100", "120", "140", "160", "kt"], rect=(0.734, 0.008, 0.262, 0.078))
 
 
 def chart_jet200(ax, V, F, ctx):
@@ -657,7 +662,7 @@ def chart_ept850(ax, V, F, ctx):
 CHARTS = {
     # 並びは 高層→地上（画面のタブ・manifestの図種順はこの順）。追加するときも高度順の位置に入れる
     # levels: 必要な気圧面（F["p"] に全部あるときだけ作る）。regions: 作る地域を限る（容量のため。省略=全地域）
-    "jet300": dict(label="300hPa（ジェット・気温・風）", fn=chart_jet300, levels=[300]),
+    "jet300": dict(label="300hPa（寒気・ジェット軸・風）", fn=chart_jet300, levels=[300]),
     "jet200": dict(label="200hPa（ジェット軸・風速・風）", fn=chart_jet200, levels=[200], regions=("japan", "asia")),   # 週間用のジェットは300hPaが主。200hPaは日本周辺・東アジア
     "t300": dict(label="300hPa（気温・湿数・風）", fn=chart_t300, levels=[300], regions=("japan", "asia")),
     "z500": dict(label="500hPa（高度・渦度）", fn=chart_z500, levels=[500]),
