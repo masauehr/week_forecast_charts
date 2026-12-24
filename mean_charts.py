@@ -29,7 +29,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 from datetime import timedelta
 from matplotlib.collections import LineCollection
-from scipy.ndimage import zoom, maximum_filter, minimum_filter
+from scipy.ndimage import gaussian_filter, zoom, maximum_filter, minimum_filter
 
 PC = ccrs.PlateCarree()
 KT = 1.94384  # m/s → kt
@@ -524,12 +524,67 @@ def _chart_jet(ax, V, F, ctx, plev):
                [str(x) for x in lv[:-1]] + [""])
 
 
+def jet_axis(ax, V, d, vmin=80, color="#c00000"):
+    """ジェット軸: 風向に直交する方向で風速が極大になる線（vmin[kt]以上）を太線と矢印で描く。自動判定なので分岐部では途切れることがある。"""
+    step = V.dx / V.z                                  # 補間後の格子間隔[度]
+    sigma = 1.0 / step                                 # 細かい凹凸を除くため約1度で平滑化
+    u = gaussian_filter(np.ma.getdata(V.fine(d["u"])), sigma)
+    v = gaussian_filter(np.ma.getdata(V.fine(d["v"])), sigma)
+    spd = np.maximum(np.hypot(u, v), 1e-6)
+    coslat = np.cos(np.deg2rad(V.flat))
+    nx, ny = -v / spd, u / spd                         # 風向に直交する単位ベクトル
+    gy, gx = np.gradient(spd, step)
+    g = gx / coslat * nx + gy * ny                     # 直交方向の傾き（0の線が軸の候補）
+    hy, hx = np.gradient(g, step)
+    curv = hx / coslat * nx + hy * ny                  # 負なら極大
+    g = np.ma.masked_where((curv >= 0) | (spd * KT < vmin), g)
+    X, Y = V.xy(ax)
+    cs = ax.contour(X, Y, g, levels=[0], colors="none")
+    segs = list(cs.allsegs[0])
+    cs.remove()
+    x0, x1 = ax.get_xlim()
+    gap = (x1 - x0) * 0.16                             # 矢印の間隔
+    for seg in segs:
+        if len(seg) < 3:
+            continue
+        dist = np.r_[0, np.cumsum(np.hypot(*np.diff(seg, axis=0).T))]
+        if dist[-1] < (x1 - x0) * 0.08:                # 短い切れ端は描かない
+            continue
+        ax.plot(seg[:, 0], seg[:, 1], color=color, lw=3.2, zorder=6)
+        for p in np.arange((dist[-1] % gap) / 2, dist[-1], gap):
+            i = min(max(np.searchsorted(dist, p), 1), len(seg) - 2)
+            a, b = seg[i - 1], seg[i + 1]
+            k = np.unravel_index(np.argmin((X - seg[i, 0]) ** 2 + (Y - seg[i, 1]) ** 2), X.shape)
+            # 矢印は風下を向ける（線の向きと風（投影後）の向きが逆なら入れ替える）
+            here = ax.projection.transform_point(V.flon[k], V.flat[k], PC)
+            down = ax.projection.transform_point(V.flon[k] + 0.1 * u[k] / spd[k] / coslat[k],
+                                                 V.flat[k] + 0.1 * v[k] / spd[k], PC)
+            if np.dot(b - a, np.subtract(down, here)) < 0:
+                a, b = b, a
+            ax.annotate("", xy=b, xytext=a, zorder=7,
+                        arrowprops=dict(arrowstyle="-|>", color=color, mutation_scale=20, lw=0))
+
+
 def chart_jet300(ax, V, F, ctx):
     _chart_jet(ax, V, F, ctx, 300)
 
 
 def chart_jet200(ax, V, F, ctx):
-    _chart_jet(ax, V, F, ctx, 200)
+    """200hPa: 風速の塗り（黄→赤・60ktから20kt毎）・等風速線・高度・風・ジェット軸（気温は描かない）"""
+    d = F["p"][200]
+    V.set_level(F, 200)
+    spd = np.hypot(d["u"], d["v"]) * KT
+    lv = [60, 80, 100, 120, 140, 160, 1000]
+    cols = ["#fff3a8", "#ffd45c", "#ffab3d", "#ff7f2a", "#ee4f2e", "#b81d45"]
+    fill(ax, V, spd, lv, cols)
+    lines(ax, V, spd, [20, 40, *lv[:-1]], color="#555555", lw=0.6, ls="--", label_levels=[20, 40, 80, 120, 160])
+    g0, g1 = _JET[200]["gh"]
+    lines(ax, V, d["gh"], np.arange(g0, g1, 120), major=list(range(g0, g1, 600)),
+          lw=1.2, lw_major=2.2, label_levels=list(range(g0, g1, 240)))
+    barbs(ax, V, d["u"], d["v"], "#444444", lw=0.6, length=4.8)
+    jet_axis(ax, V, d)
+    ctx["title"] = "ISOTACH200,Z200,Wind200,JetAxis"
+    legend_box(ax, [(c, None, None) for c in cols], [str(x) for x in lv[:-1]] + ["kt"])
 
 
 def _chart_tdep(ax, V, F, ctx, lv, tstep=3, fs=8):
@@ -603,7 +658,7 @@ CHARTS = {
     # 並びは 高層→地上（画面のタブ・manifestの図種順はこの順）。追加するときも高度順の位置に入れる
     # levels: 必要な気圧面（F["p"] に全部あるときだけ作る）。regions: 作る地域を限る（容量のため。省略=全地域）
     "jet300": dict(label="300hPa（ジェット・気温・風）", fn=chart_jet300, levels=[300]),
-    "jet200": dict(label="200hPa（ジェット・気温・風）", fn=chart_jet200, levels=[200], regions=("japan", "asia")),   # 週間用のジェットは300hPaが主。200hPaは日本周辺・東アジア
+    "jet200": dict(label="200hPa（ジェット軸・風速・風）", fn=chart_jet200, levels=[200], regions=("japan", "asia")),   # 週間用のジェットは300hPaが主。200hPaは日本周辺・東アジア
     "t300": dict(label="300hPa（気温・湿数・風）", fn=chart_t300, levels=[300], regions=("japan", "asia")),
     "z500": dict(label="500hPa（高度・渦度）", fn=chart_z500, levels=[500]),
     "t500": dict(label="500hPa（気温・湿数・風）", fn=chart_t500, levels=[500]),
