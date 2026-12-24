@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BRANCH = "gh-pages"
-MAPS_KEEP = 3                        # 天気図（アンサンブル平均）で残す初期値の数（モデルごと。1初期値約60MB×2モデル）
+MAPS_KEEP = 3                        # 天気図（アンサンブル平均）で残す初期値の数（モデルごと。1初期値約105MB×2モデル）
 ROOT = Path(__file__).resolve().parent
 KEEP_DEFAULT = 8                     # 残す初期値の数（1日2回×4日分。1初期値約7MB）
 # ファイル名: ecmwf-ens_2026111312_c1_p1_asia.png / ..._c2_f168_asia.png / ..._c3high_p2_nh.png

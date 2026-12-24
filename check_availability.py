@@ -4,7 +4,7 @@
 
 目的: cron-job.org の起動時刻を、推測でなく実測で決めるためのデータ集め（nwp_chart_web の check_availability.py の
       コピーを ENS 向けに調整。共通部品化しない）。
-動作: 直近の初期値について、代表の予報時間（0・168・336・360h）が配信されたかを軽く確認（HEAD要求のみ・データは取らない）し、
+動作: 直近の初期値について、代表の予報時間（0・240・336・360h）が配信されたかを軽く確認（HEAD要求のみ・データは取らない）し、
       **最初に確認できた時刻**を logs/availability.csv に追記する。10分おきに実行する想定（launchd）。
 
   python check_availability.py            # 1回確認して記録（launchd から呼ぶ）
@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parent
 LOG_DIR = ROOT / "logs"
 STATE = LOG_DIR / "availability_state.json"
 CSV = LOG_DIR / "availability.csv"
-# モデルごとの代表の予報時間。最後の値が「作図に必要な最後」（ens=統計図は360h・天気図は168h、gefs=天気図の168h）
-MODEL_STEPS = {"ens": (0, 168, 336, 360), "gefs": (0, 168)}
+# モデルごとの代表の予報時間。最後の値が「作図に必要な最後」（ens=統計図は360h・天気図は240h、gefs=天気図の240h）
+MODEL_STEPS = {"ens": (0, 240, 336, 360), "gefs": (0, 240)}
 HOURS_BACK = 36                 # この時間より古い初期値は確認しない
 HEADER = ["モデル", "初期値UTC", "FT", "検出時刻UTC", "初期値からの経過[h]", "検出間隔[分]"]
 

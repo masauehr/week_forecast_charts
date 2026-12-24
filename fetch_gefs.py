@@ -5,7 +5,7 @@
 配信（AWS Open Data・米政府データ）:
   https://noaa-gefs-pds.s3.amazonaws.com/gefs.{YYYYMMDD}/{HH}/atmos/pgrb2ap5/geavg.t{HH}z.pgrb2a.0p50.f{FFF}  （+ .idx）
 - geavg = 30メンバー+コントロールの平均。0.5°・約15MB/ステップ（全変数）。索引(.idx)のバイト範囲で必要分だけ取る。
-- 予報時間: 0〜240hは3時間毎、384hまで。週間予報用に12時間毎（0〜168h）を使う。
+- 予報時間: 0〜240hは3時間毎、384hまで。週間予報用に12時間毎（0〜240h）を使う。
 - 気圧面の変数は 200/500/700/850/925hPa。**300hPaの気温・湿度と700hPaの上昇流は平均(geavg)に無い**
   （各メンバーの pgrb2b にだけある）。そのため 300hPa の気温・湿度と 700hPa の上昇流は、各メンバー(31)から範囲取得して
   平均して補う（fetch_extras）。週間用のジェットは 300hPa が主（jet300）なので必須。
@@ -35,8 +35,8 @@ S3 = "https://noaa-gefs-pds.s3.amazonaws.com"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; WeekToSeason/0.1)"}
 WORKERS = 8
 PLEVELS = (925, 850, 700, 500, 300, 200)  # geavg から取る面。300hPaは gh・u・v だけ（気温・湿度は fetch_extras で補う）
-STEPS_WEEK = tuple(range(0, 169, 12))     # 週間予報用: 0〜168hを12時間毎（14+1時刻）
-MAX_STEP = 168
+STEPS_WEEK = tuple(range(0, 241, 12))     # 週間予報用: 0〜240h（10日後）を12時間毎（20+1時刻）
+MAX_STEP = 240
 MEMBERS = ["c00"] + [f"p{n:02d}" for n in range(1, 31)]   # 各メンバー（上昇流の平均用）
 
 
@@ -78,7 +78,7 @@ def candidate_inits(days_back: int = 3):
 
 
 def find_latest_complete(max_step: int = MAX_STEP, days_back: int = 3):
-    """最後のステップ(168h)まで揃っている最新の初期値。無ければ None。"""
+    """最後のステップ(240h)まで揃っている最新の初期値。無ければ None。"""
     for init in candidate_inits(days_back):
         if _head_ok(mean_url(init, max_step) + ".idx") and _head_ok(mean_url(init, 0) + ".idx"):
             return init

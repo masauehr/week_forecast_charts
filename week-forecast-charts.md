@@ -63,7 +63,7 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 
 ## 天気図（アンサンブル平均の標準版・画用紙版）（2026-11-14）
 - 閲覧: 標準版 https://masauehr.github.io/week_forecast_charts/maps/ ／ 画用紙版 https://masauehr.github.io/week_forecast_charts/maps/board/
-- 内容: ECMWF ENS（50メンバー）と GEFS（NOAA）の**アンサンブル平均場**から、気象庁ビューア風の天気図（地上・850hPa気温湿数風・850hPa相当温位風・700hPa・500hPa・200hPaなど）を 0〜168時間（12時間毎）で表示。nwp_chart_web と同じ操作（時刻のスライダー・再生・2モデル比較・画用紙版は複数の図を並べて移動・拡大縮小）。
+- 内容: ECMWF ENS（50メンバー）と GEFS（NOAA）の**アンサンブル平均場**から、気象庁ビューア風の天気図（地上・850hPa気温湿数風・850hPa相当温位風・700hPa・500hPa・200hPaなど）を 0〜240時間（10日後まで・12時間毎）で表示（2026-12-24に168時間から延長）。nwp_chart_web と同じ操作（時刻のスライダー・再生・2モデル比較・画用紙版は複数の図を並べて移動・拡大縮小）。
 - **850hPa は重ねず2種**（気温・湿数・風 と 相当温位・風）。画用紙版で並べて見る。SSIは描かない。湿数・相当温位は**平均した気温・湿度から計算**（メンバーごとに計算して平均したものではない）。
 - **850・925hPa の気温の等値線**（nwp_chart_web と同じ）: 850hPa は3℃毎・925hPa は2℃毎。気温ラベルは大きめ（12pt）で、東シナ海（東経121〜131度・北緯25〜33度）を通る線には、自動配置でラベルが付かない場合も必ず1つ付ける（日本周辺・沖縄周辺の図。`mean_charts.LABEL_ZONES`・地域の `label_zones`）。
 - **平均図の読み方**: 各メンバーを平均しているため、前線・低気圧・降水・風の強さは1つの予報よりなだらかになり、先の時刻ほど弱まる。予報そのものではない。
@@ -81,7 +81,7 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
   - 実行: 画面の「同期」ボタン（統計図・標準版・画用紙版。`serve_local.py` の `/api/sync`・`/api/status`。ローカルのみ・他サイトからのPOSTは拒否・公開サイトにはAPIが無いのでボタンも出ない）／`python sync_public.py [--force]`／launchd `launchd/com.masahiro.week_forecast_charts_sync.plist`（30分おき・ログ `logs/sync.log`。**登録はユーザー作業**: 手順はplist内のコメント）。公開ブランチの先頭が前回と同じなら何もしない。
   - 同期完了後は画面を再読み込みすると新しい図が出る（統計図の画面は新規取り込みがあれば自動で読み込み直す）。
   - **古い `serve_local.py` が動いたままだと新しい同期APIが効かない**。`lsof -nP -iTCP:8803 -sTCP:LISTEN` で確認し、止めてから met_env_310 で起動し直す。
-- **GSM のローカル自動更新（2026-11-23）**: `update_gsm.py`（launchd `com.masahiro.week_forecast_charts_gsm`・1時間おき・ログ `logs/gsm.log`）。RISH に 0〜168h が全部揃った最新の初期値（00/12UTC）が手元に無ければ `mean_pipeline.py --model gsm --init …` で作る（約8分・約0.9GB取得して削除）。作成済みなら数秒で終わる（冪等）。初期時刻が3日より古い GSM は自動削除（`.keep` があれば残す）。Actions では動かず、公開もしない。
+- **GSM のローカル自動更新（2026-11-23）**: `update_gsm.py`（launchd `com.masahiro.week_forecast_charts_gsm`・1時間おき・ログ `logs/gsm.log`）。RISH に 0〜240h が全部揃った最新の初期値（00/12UTC）が手元に無ければ `mean_pipeline.py --model gsm --init …` で作る（約11分・約1.3GB取得して削除）。作成済みなら数秒で終わる（冪等）。初期時刻が3日より古い GSM は自動削除（`.keep` があれば残す）。Actions では動かず、公開もしない。
 - 表示が空になったとき: 画面の案内に従う（天気図は `mean_pipeline.py` で作り、`serve_local.py` で起動）。作図が途中で止まっても manifest は書く。
 
 ## 天気図の更新の仕組み（Actions）
@@ -98,7 +98,7 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 
 ## GSM（気象庁・決定論・ローカル専用）（2026-11-14）
 - ENS平均・GEFS平均（アンサンブル平均）と比べる**決定論の1メンバー**として、気象庁 GSM（京大RISH配信・0.5°）の図を作れる。**ローカル専用で、公開サイトには載せない**（manifest・公開処理・Actions の4重で除外）。
-- 作る: `python mean_pipeline.py --model gsm`（0〜168時間・12時間毎。約8分）。見る: `python serve_local.py` → 標準版・画用紙版でモデルに「JMA GSM（決定論）」を選ぶ。「2モデル比較」「モデル違い」で ENS平均・GEFS平均と並べて、平均でなだらかになる前に近い1つの予報の姿（前線・降水・風の強さ）を見られる。
+- 作る: `python mean_pipeline.py --model gsm`（0〜240時間・12時間毎。約11分）。見る: `python serve_local.py` → 標準版・画用紙版でモデルに「JMA GSM（決定論）」を選ぶ。「2モデル比較」「モデル違い」で ENS平均・GEFS平均と並べて、平均でなだらかになる前に近い1つの予報の姿（前線・降水・風の強さ）を見られる。
 - 降水は初期時刻からの積算の12時間差（RR12h）。全図種（300hPa・200hPa・700hPaの上昇流を含む）が作れる。気象庁データなので、配信元（RISH・気象庁）の利用条件に従う。
 
 ## ローカル地域「沖縄周辺」の入れ替え方法（2026-11-20）

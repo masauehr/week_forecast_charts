@@ -2,7 +2,7 @@
 # coding: utf-8
 """ローカル専用の GSM（気象庁・決定論）の天気図を、最新の揃った初期値まで自動で更新する（launchd から1時間おきに呼ぶ）。
 
-動作: RISH で 0〜168h が全部揃った最新の初期値（00/12UTC）を調べ、手元に無ければ mean_pipeline.py --model gsm で作る。
+動作: RISH で 0〜240h が全部揃った最新の初期値（00/12UTC）を調べ、手元に無ければ mean_pipeline.py --model gsm で作る。
       すでにあれば何もせず終わる（冪等・数秒）。作った後、初期時刻が --keep-days（既定3日）より古い GSM を削除する。
       GSM は公開しない（Actions では動かさない・publish しない）。ログ: logs/gsm.log
 使用例:

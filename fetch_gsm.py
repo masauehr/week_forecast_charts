@@ -2,7 +2,7 @@
 # coding: utf-8
 """気象庁 全球モデル(GSM・決定論)の取得（京都大学 RISH）と、天気図用の辞書 F への変換。**ローカル専用モデル**。
 
-nwp_chart_web の gsm_source.py をコピーして、週間予報用（0〜168時間・12時間毎・降水は12時間差）に調整したもの
+nwp_chart_web の gsm_source.py をコピーして、週間予報用（0〜240時間・12時間毎・降水は12時間差）に調整したもの
 （共通部品化しない方針）。GSM の図は**公開しない**（maps_manifest.LOCAL_ONLY・publish.py・Actions で除外）。
 気象庁の配信データ(GSM)は決定論の1メンバーで、アンサンブル平均の図（ENS・GEFS）との比較用。
 
@@ -28,9 +28,9 @@ import requests
 
 BASE_URL = "http://database.rish.kyoto-u.ac.jp/arch/jmadata/data/gpv/original"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; WeekForecast/0.1)"}
-STEPS_WEEK = tuple(range(0, 169, 12))       # 週間予報用: 0〜168hを12時間毎
+STEPS_WEEK = tuple(range(0, 241, 12))       # 週間予報用: 0〜240hを12時間毎
 STEP_H = 12                                 # 降水の差分に使う間隔
-MAX_STEP = 168
+MAX_STEP = 240
 
 
 def ft_to_ddhh(ft: int) -> int:
