@@ -215,4 +215,5 @@ README / CLAUDE / DESIGN / CHARTS / DATA_SOURCES / PLAN（いずれもプロジ�
 - **2026-12-14 Actions の日本語フォント手順を堅牢化**: ランナー内蔵の Microsoft apt リポジトリが一時的に 403 を返し `apt-get update` が失敗して ens の build が止まった（作図前）。`apt-get update` の失敗を無視する形にした（`maps-model.yml`・`update.yml`。インストール自体が失敗すれば従来どおり止まる）。
 
 - **2026-12-15 通勤時間帯（16:50〜19:30）は定期通信を止める**: `sync`・`gsm`・`availability` の launchd に `../common/quiet_hours/quiet_run.sh` を挟んだ（Mac 側の設定。このリポジトリのコードには依存がない）。plist を `cp` で登録し直したら `python3 ../common/quiet_hours/apply.py --apply` を実行する。手動実行・同期ボタン・GitHub Actions には影響しない。
+- **2026-12-25**: 停止時間帯を **16:15〜17:30** に変更（上の 16:50〜19:30 は変更前。`common/quiet_hours/quiet_run.sh`）。
 - **2026-12-15 ECMWF の取得の再試行を強化**: 配信側の一時的な `401`・接続切断で ens の作図が止まったため（12/14 の 2回）。索引と本体の取得を 5・15・30・60・90秒の間隔で再試行する（`fetch_ens.py` の `RETRY_WAITS`。まだ配信されていない `404` は待たない）。
