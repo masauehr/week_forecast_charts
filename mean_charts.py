@@ -412,9 +412,9 @@ def extrema(ax, V, a, kind, win, color="k", fs=11, dec=0):
                 fontsize=fs - 3, color=color, zorder=8)
 
 
-def legend_box(ax, boxes, labels, center=False, rect=(0.724, 0.008, 0.272, 0.078)):
+def legend_box(ax, boxes, labels, title, center=False, rect=(0.724, 0.008, 0.272, 0.078)):
     """右下の凡例。boxes=[(facecolor, hatch, hatchcolor)...]、labels は境界値の文字列（len(boxes)+1）。
-    rect: 凡例の位置 [x, y, 幅, 高さ]（軸座標）。2つ並べるときは左側の凡例をずらす。"""
+    title: 要素名と単位。rect: 凡例の位置 [x, y, 幅, 高さ]（軸座標）。2つ並べるときは左側の凡例をずらす。"""
     ia = ax.inset_axes(list(rect), transform=ax.transAxes, zorder=20)
     ia.set_xlim(0, 1)
     ia.set_ylim(0, 1)
@@ -428,14 +428,16 @@ def legend_box(ax, boxes, labels, center=False, rect=(0.724, 0.008, 0.272, 0.078
     w = (x1 - x0) / n
     for k, (fc, ht, hc) in enumerate(boxes):
         # ハッチ色は edgecolor で決まるため、ハッチ用と枠線用の2枚を重ねる
-        ia.add_patch(plt.Rectangle((x0 + k * w, 0.52), w, 0.36, facecolor=fc,
+        ia.add_patch(plt.Rectangle((x0 + k * w, 0.58), w, 0.32, facecolor=fc,
                                    edgecolor=hc or "k", linewidth=0, hatch=ht))
-        ia.add_patch(plt.Rectangle((x0 + k * w, 0.52), w, 0.36, fill=False,
+        ia.add_patch(plt.Rectangle((x0 + k * w, 0.58), w, 0.32, fill=False,
                                    edgecolor="k", linewidth=0.6))
     for k, lab in enumerate(labels):
         # center=True: 各ボックスの中央に区分名を書く（日本語は和文フォントへフォールバック）
-        ia.text(x0 + (k + 0.5 if center else k) * w, 0.30, lab, ha="center", va="center", fontsize=7,
-                family=["Hiragino Sans", "Arial Unicode MS", "DejaVu Sans"])
+        ia.text(x0 + (k + 0.5 if center else k) * w, 0.42, lab, ha="center", va="center", fontsize=7,
+                family=["Hiragino Sans", "Noto Sans CJK JP", "Arial Unicode MS", "DejaVu Sans"])
+    ia.text(0.5, 0.15, title, ha="center", va="center", fontsize=8, fontweight="bold",
+            family=["Hiragino Sans", "Noto Sans CJK JP", "Arial Unicode MS", "DejaVu Sans"])
 
 
 # ---------------------------------------------------------------- 各図の描画
@@ -458,7 +460,7 @@ def chart_surf(ax, V, F, ctx):
     extrema(ax, V, P, "L", 13, color="#c01010")
     barbs(ax, V, F["u10"], F["v10"], "red")
     if boxes:
-        legend_box(ax, boxes, labels)
+        legend_box(ax, boxes, labels, "降水量 (mm/h)")
 
 
 def chart_tenki(ax, V, F, ctx):
@@ -478,7 +480,7 @@ def chart_tenki(ax, V, F, ctx):
     ctx["title"] = "TENKI,PseaSURF,WindSURF"
     legend_box(ax, [("#ffffff", None, None), ("#fff3b0", None, None), ("#d9d9d9", None, None),
                     ("#22cc22", None, None)],
-               ["晴", "薄曇", "曇", "雨"], center=True)
+               ["晴", "薄曇", "曇", "雨"], "天気", center=True)
 
 
 def chart_z500(ax, V, F, ctx):
@@ -495,7 +497,7 @@ def chart_z500(ax, V, F, ctx):
           fmt="%d", fs=8)
     extrema(ax, V, d["gh"], "L", 11, color="#c01010")
     legend_box(ax, [("white", None, None)] * 4 + [("white", "////", "#e8890c")] * 5,
-               ["-200", "-120", "-80", "-40", "0", "40", "120", "200", "400", "900"])
+               ["-200", "-120", "-80", "-40", "0", "40", "120", "200", "400", "900"], "渦度 ($10^{-6}$/s)")
 
 
 # ジェット図の気圧面ごとの設定: gh=等高度線の範囲[m]（120m毎・600m毎に太線）、spd=風速の塗りの区切り[kt]
@@ -570,8 +572,8 @@ def chart_jet300(ax, V, F, ctx):
     jet_axis(ax, V, d, vmin=80)
     ctx["title"] = "Z300,T300,Wind300,JetAxis"
     # 凡例は気温（左）と風速（右）を分ける
-    legend_box(ax, [(c, None, None) for c in cold], ["", "-48", "-42", "-36", "-30℃"], rect=(0.462, 0.008, 0.262, 0.078))
-    legend_box(ax, [(c, None, None) for c in warm], ["80", "100", "120", "140", "160", "kt"], rect=(0.734, 0.008, 0.262, 0.078))
+    legend_box(ax, [(c, None, None) for c in cold], ["", "-48", "-42", "-36", "-30"], "気温 (℃)", rect=(0.462, 0.008, 0.262, 0.078))
+    legend_box(ax, [(c, None, None) for c in warm], ["80", "100", "120", "140", "160", ""], "風速 (kt)", rect=(0.734, 0.008, 0.262, 0.078))
 
 
 def chart_jet200(ax, V, F, ctx):
@@ -589,7 +591,7 @@ def chart_jet200(ax, V, F, ctx):
     barbs(ax, V, d["u"], d["v"], "#444444", lw=0.6, length=4.8)
     jet_axis(ax, V, d)
     ctx["title"] = "ISOTACH200,Z200,Wind200,JetAxis"
-    legend_box(ax, [(c, None, None) for c in cols], [str(x) for x in lv[:-1]] + ["kt"])
+    legend_box(ax, [(c, None, None) for c in cols], [str(x) for x in lv[:-1]] + [""], "風速 (kt)")
 
 
 def _chart_tdep(ax, V, F, ctx, lv, tstep=3, fs=8):
@@ -609,7 +611,7 @@ def _chart_tdep(ax, V, F, ctx, lv, tstep=3, fs=8):
     ctx["title"] = f"TTD{lv},T{lv},Wind{lv}"
     legend_box(ax, [("white", "\\\\\\\\\\\\", BL), ("white", "\\\\\\\\", BL),
                     ("white", "////", "#8a8a8a"), ("white", None, None)],
-               ["0", "1.5", "3", "6", "12"])
+               ["0", "1.5", "3", "6", "12"], "湿数 (℃)")
 
 
 def chart_t850(ax, V, F, ctx):
@@ -643,8 +645,8 @@ def chart_t700(ax, V, F, ctx):
     barbs(ax, V, d["u"], d["v"], "red")
     ctx["title"] = "TTD700,OMG,T700,Wind700"
     legend_box(ax, [("white", "OO", RD), ("white", "oo", RD), ("white", "..", RD)],
-               ["", "-70", "-30", "-10"])
-    legend_box(ax, [(c, None, None) for c in TC], ["0", "1", "3", "15", "25", "35"],
+               ["", "-70", "-30", "-10"], "上昇流 (hPa/h)")
+    legend_box(ax, [(c, None, None) for c in TC], ["0", "1", "3", "15", "25", "35"], "湿数 (℃)",
                rect=(0.40, 0.008, 0.31, 0.078))          # 湿数（TTD）の凡例を、上昇流の凡例の左隣に
 
 
