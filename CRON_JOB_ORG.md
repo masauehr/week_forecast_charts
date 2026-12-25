@@ -124,6 +124,6 @@ GitHub の Fine-grained tokens で `week_to_season_charts`（トークン名）�
 5. Test run で `204 No Content` を確認 → GitHub の Actions に `update-maps` が起動すれば成功
 
 ### 6-3. 所要時間と確認
-- GEFS は build 約5分＋publish 約1分、ENS は build 約30分＋publish 約1分。公開はモデルごとに独立（早い GEFS が先に出る）。
+- GEFS は build 約5分＋publish 約1分、ENS は build 約52分＋publish 約1分（2026-12-24に240hへ延長後。起動間隔60分に対して余裕は少ない）。公開はモデルごとに独立（早い GEFS が先に出る）。
 - GSM はローカル専用なので、このジョブには含まれない（`update-maps.yml` は ens/gefs のみ）。
 - 確認: 公開マニフェスト https://masauehr.github.io/week_forecast_charts/maps/output/manifest.json にモデルごとの初期値が出る（gsm が出ていないこと）。
