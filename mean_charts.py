@@ -548,16 +548,16 @@ def jet_axis(ax, V, d, vmin=80, color="#c00000"):
 
 
 def chart_jet300(ax, V, F, ctx):
-    """300hPa: -30℃以下の寒気を青紫、100kt以上の風速を200hPaと同じ暖色で塗る。
-    気温は-30℃が紫の太線・その他は6℃毎の青破線、等風速線は60ktから20kt毎、ほかに高度・風・ジェット軸。"""
+    """300hPa: -30℃以下の寒気を青紫、80kt以上の風速を200hPaと同じ暖色で塗る。
+    気温は-30℃が紫の太線・その他は6℃毎の青破線、等風速線は60ktから20kt毎、ほかに高度・風・ジェット軸（80kt以上）。"""
     d = F["p"][300]
     V.set_level(F, 300)
     spd = np.hypot(d["u"], d["v"]) * KT
     t = d["t"]
     cold = ["#b7a9e6", "#b4c8f4", "#c4dbf8", "#d3eafd"]          # -48未満 / -42 / -36 / -30℃まで
-    warm = ["#ffab3d", "#ff7f2a", "#ee4f2e", "#b81d45"]          # 100 / 120 / 140 / 160kt以上
+    warm = ["#ffd45c", "#ffab3d", "#ff7f2a", "#ee4f2e", "#b81d45"]  # 80 / 100 / 120 / 140 / 160kt以上
     fill(ax, V, t, [-90, -48, -42, -36, -30], cold)
-    fill(ax, V, spd, [100, 120, 140, 160, 1000], warm, zorder=1.5)  # 強風域は気温の塗りより上
+    fill(ax, V, spd, [80, 100, 120, 140, 160, 1000], warm, zorder=1.5)  # 強風域は気温の塗りより上
     iso = [60, 80, 100, 120, 140, 160]
     lines(ax, V, spd, iso, color="#c25e00", lw=1.0, label_levels=iso)
     tl = list(range(-66, -17, 6))
@@ -567,11 +567,11 @@ def chart_jet300(ax, V, F, ctx):
     lines(ax, V, d["gh"], np.arange(g0, g1, 120), major=list(range(g0, g1, 600)),
           lw=0.9, lw_major=1.8, label_levels=list(range(g0, g1, 240)))
     barbs(ax, V, d["u"], d["v"], "#555555", lw=0.55, length=4.6)
-    jet_axis(ax, V, d, vmin=60)
+    jet_axis(ax, V, d, vmin=80)
     ctx["title"] = "Z300,T300,Wind300,JetAxis"
     # 凡例は気温（左）と風速（右）を分ける
     legend_box(ax, [(c, None, None) for c in cold], ["", "-48", "-42", "-36", "-30℃"], rect=(0.462, 0.008, 0.262, 0.078))
-    legend_box(ax, [(c, None, None) for c in warm], ["100", "120", "140", "160", "kt"], rect=(0.734, 0.008, 0.262, 0.078))
+    legend_box(ax, [(c, None, None) for c in warm], ["80", "100", "120", "140", "160", "kt"], rect=(0.734, 0.008, 0.262, 0.078))
 
 
 def chart_jet200(ax, V, F, ctx):
