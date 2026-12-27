@@ -2,7 +2,7 @@
 # coding: utf-8
 """ECMWF ENS（アンサンブル）オープンデータの取得層。
 
-配信: https://data.ecmwf.int/forecasts/{YYYYMMDD}/{HH}z/ifs/0p25/enfo/{YYYYMMDDHH}0000-{step}h-enfo-ef.{grib2,index}
+配信: {取得先（ECM_BASES の順）}/{YYYYMMDD}/{HH}z/ifs/0p25/enfo/{YYYYMMDDHH}0000-{step}h-enfo-ef.{grib2,index}
 - 1ステップ=1ファイル（約4.4GB）。索引(.index)のバイト範囲だけ取る（必要な変数・面の50メンバー分で数十MB）。
 - 摂動メンバー(type=pf, number=1..50)のみ。コントロール(cf)はこのパスに無い。em/es/ep（平均・標準偏差・確率）も配信されない。
 - 1回のRange要求に約3秒の待ち時間があるため、並列で取る（順次171秒 → 並列10で23秒。実測）。
@@ -27,7 +27,15 @@ if os.path.isdir(_proj):
 import numpy as np
 import requests
 
-ECM_BASE = "https://data.ecmwf.int/forecasts"
+# 取得先（先頭から順に試し、だめなら次へ）。公式サーバー data.ecmwf.int は接続を切ることがあるため、
+# ECMWF が公式に置いている複製を先に使う（ファイル名・バイト位置・利用条件 CC BY 4.0 は同じ）。2026-12-28 変更。
+# ENS の Google Cloud への掲載は公式より約40分遅い（2026-12-25〜27 の実測）。まだ無ければ次の取得先に回る。
+ECM_BASES = (
+    "https://storage.googleapis.com/ecmwf-open-data",
+    "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
+    "https://data.ecmwf.int/forecasts",
+)
+ECM_BASE = ECM_BASES[0]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; WeekToSeason/0.1)"}
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data" / "ecmwf_ens"
 WORKERS = 10               # 並列Range取得の既定数（配信側の同時接続上限に配慮して抑える）
@@ -48,9 +56,9 @@ def parse_init(text: str) -> datetime:
     return datetime.strptime(text, "%Y%m%d%H").replace(tzinfo=timezone.utc)
 
 
-def base_url(init: datetime, step: int) -> str:
-    """索引・拡張子を除いたURL。"""
-    return (f"{ECM_BASE}/{init:%Y%m%d}/{init:%H}z/ifs/0p25/enfo/"
+def base_url(init: datetime, step: int, base: str = ECM_BASE) -> str:
+    """索引・拡張子を除いたURL。base は取得先（省略時は ECM_BASES の先頭）。"""
+    return (f"{base}/{init:%Y%m%d}/{init:%H}z/ifs/0p25/enfo/"
             f"{init:%Y%m%d%H}0000-{step}h-enfo-ef")
 
 
@@ -78,24 +86,37 @@ def candidate_inits(days_back: int = 3):
 def find_latest_complete(max_step: int = MAX_STEP, days_back: int = 3):
     """最後のステップまで揃っている最新の初期値（公開途中を避ける）。無ければ None。"""
     for init in candidate_inits(days_back):
-        if _head_ok(base_url(init, max_step) + ".index") and _head_ok(base_url(init, 0) + ".index"):
+        if all(any(_head_ok(base_url(init, s, b) + ".index") for b in ECM_BASES) for s in (max_step, 0)):
             return init
     return None
 
 
 # ------------------------------------------------------------------ 索引 → バイト範囲
-def read_index(init: datetime, step: int):
+def _get(urls, headers=HEADERS, timeout=60, length=None, label=""):
+    """urls（同じファイルの取得先の候補）を順に試して GET する。
+
+    全部だめなら RETRY_WAITS の間隔で最初からやり直す。最後の候補（公式サーバー）が 404（まだ配信されていない）なら待たない。
+    length を指定したときは、受け取った長さが違う応答も失敗にする。
+    """
     for wait in (*RETRY_WAITS, None):
-        try:
-            r = requests.get(base_url(init, step) + ".index", headers=HEADERS, timeout=60)
-            r.raise_for_status()
-            break
-        except requests.RequestException as e:
-            status = getattr(e.response, "status_code", None)
-            if wait is None or status == 404:        # 404 はまだ配信されていないので待たない
-                raise
-            print(f"  索引の取得に失敗（{wait}秒後に再試行） f{step:03d}: {e}", flush=True)
-            time.sleep(wait)
+        errors = []
+        for url in urls:
+            try:
+                r = requests.get(url, headers=headers, timeout=timeout)
+                if r.status_code in (200, 206) and (length is None or len(r.content) == length):
+                    return r
+                errors.append(requests.HTTPError(f"HTTP {r.status_code} len={len(r.content)}", response=r))
+            except requests.RequestException as e:
+                errors.append(e)
+        if wait is None or getattr(errors[-1].response, "status_code", None) == 404:
+            raise errors[-1]
+        if label:
+            print(f"  {label}に失敗（{wait}秒後に再試行）: {errors[-1]}", flush=True)
+        time.sleep(wait)
+
+
+def read_index(init: datetime, step: int):
+    r = _get([base_url(init, step, b) + ".index" for b in ECM_BASES], label=f"索引の取得 f{step:03d} ")
     return [json.loads(line) for line in r.text.splitlines() if line.strip()]
 
 
@@ -127,18 +148,9 @@ def merge_ranges(ranges):
     return merged
 
 
-def _get_range(url: str, off: int, ln: int) -> bytes:
+def _get_range(urls, off: int, ln: int) -> bytes:
     hdr = dict(HEADERS, Range=f"bytes={off}-{off + ln - 1}")
-    for wait in (*RETRY_WAITS, None):
-        try:
-            r = requests.get(url, headers=hdr, timeout=120)
-            if r.status_code in (200, 206) and len(r.content) == ln:
-                return r.content
-            raise requests.RequestException(f"HTTP {r.status_code} len={len(r.content)}")
-        except requests.RequestException:
-            if wait is None:
-                raise
-            time.sleep(wait)
+    return _get(urls, headers=hdr, timeout=120, length=ln).content
 
 
 def step_path(init: datetime, step: int, name: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
@@ -163,12 +175,12 @@ def fetch_step(init: datetime, step: int, name: str = "z500",
     if not rows:
         return None
     ranges = merge_ranges([(x["_offset"], x["_length"]) for _, x in rows])
-    url = base_url(init, step) + ".grib2"
+    urls = [base_url(init, step, b) + ".grib2" for b in ECM_BASES]
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".part")
     try:
         with ThreadPoolExecutor(workers) as ex:
-            chunks = list(ex.map(lambda r: _get_range(url, *r), ranges))
+            chunks = list(ex.map(lambda r: _get_range(urls, *r), ranges))
         with open(tmp, "wb") as f:
             for c in chunks:                  # ex.map は入力順に返すので offset 順に並ぶ
                 f.write(c)

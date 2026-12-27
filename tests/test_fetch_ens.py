@@ -25,7 +25,7 @@ def test_parse_init():
 
 def test_base_url():
     t = fe.parse_init("2026111312")
-    assert fe.base_url(t, 120) == ("https://data.ecmwf.int/forecasts/20261113/12z/ifs/0p25/enfo/"
+    assert fe.base_url(t, 120) == ("https://storage.googleapis.com/ecmwf-open-data/20261113/12z/ifs/0p25/enfo/"
                                    "20261113120000-120h-enfo-ef")
 
 
@@ -74,14 +74,21 @@ def _fake_get(monkeypatch, responses):
     return waits
 
 
-def test_read_index_retries_temporary_error(monkeypatch):
-    waits = _fake_get(monkeypatch, [_Res(401), _Res(503), _Res(200, '{"a": 1}\n')])
+def test_read_index_tries_next_source_without_waiting(monkeypatch):
+    waits = _fake_get(monkeypatch, [_Res(404), _Res(503), _Res(200, '{"a": 1}\n')])
     assert fe.read_index(fe.parse_init("2026111312"), 0) == [{"a": 1}]
-    assert waits == list(fe.RETRY_WAITS[:2])
+    assert waits == []
+
+
+def test_read_index_retries_when_all_sources_fail(monkeypatch):
+    n = len(fe.ECM_BASES)
+    waits = _fake_get(monkeypatch, [_Res(401)] * n + [_Res(200, '{"a": 1}\n')])
+    assert fe.read_index(fe.parse_init("2026111312"), 0) == [{"a": 1}]
+    assert waits == list(fe.RETRY_WAITS[:1])
 
 
 def test_read_index_does_not_retry_404(monkeypatch):
-    waits = _fake_get(monkeypatch, [_Res(404)])
+    waits = _fake_get(monkeypatch, [_Res(404), _Res(503), _Res(404)])
     with pytest.raises(fe.requests.HTTPError):
         fe.read_index(fe.parse_init("2026111312"), 0)
     assert waits == []
@@ -90,5 +97,5 @@ def test_read_index_does_not_retry_404(monkeypatch):
 def test_get_range_retries_then_gives_up(monkeypatch):
     waits = _fake_get(monkeypatch, [_Res(401)] * (len(fe.RETRY_WAITS) + 1))
     with pytest.raises(fe.requests.RequestException):
-        fe._get_range("u", 0, 3)
+        fe._get_range(["u"], 0, 3)
     assert waits == list(fe.RETRY_WAITS)
