@@ -50,4 +50,4 @@ week_forecast_charts/
 - 経緯: `tenkizu_web` で公式サーバーが接続を切る失敗が出たため、同じ方式を移した。
 - 注意: ENS の Google Cloud への掲載は公式より約40分遅い（2026-12-25〜27 の実測）。その間は次の取得先に回る。
 - `check_availability.py` は先頭の取得先（Google Cloud）の掲載時刻を測るようになる。
-- 確認: テスト42件合格。FT24 の z500 を複製から取得できた（5秒）。GitHub Actions での確認は push 後。
+- 確認: テスト42件合格。FT24 の z500 を複製から取得できた（5秒）。2026-12-28 10:18 JST に反映済み。GitHub Actions での取得はまだ確認していない（最初の回は同日 17:30 JST 以降）。
