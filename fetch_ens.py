@@ -104,6 +104,7 @@ def _get(urls, headers=HEADERS, timeout=60, length=None, label=""):
             try:
                 r = requests.get(url, headers=headers, timeout=timeout)
                 if r.status_code in (200, 206) and (length is None or len(r.content) == length):
+                    r.source = url.split("/")[2] if "/" in url else url   # 実際に取れた取得先（ログ用）
                     return r
                 errors.append(requests.HTTPError(f"HTTP {r.status_code} len={len(r.content)}", response=r))
             except requests.RequestException as e:
@@ -148,9 +149,12 @@ def merge_ranges(ranges):
     return merged
 
 
-def _get_range(urls, off: int, ln: int) -> bytes:
+def _get_range(urls, off: int, ln: int, used: set | None = None) -> bytes:
     hdr = dict(HEADERS, Range=f"bytes={off}-{off + ln - 1}")
-    return _get(urls, headers=hdr, timeout=120, length=ln).content
+    r = _get(urls, headers=hdr, timeout=120, length=ln)
+    if used is not None:
+        used.add(r.source)
+    return r.content
 
 
 def step_path(init: datetime, step: int, name: str, data_dir: Path = DEFAULT_DATA_DIR) -> Path:
@@ -178,13 +182,15 @@ def fetch_step(init: datetime, step: int, name: str = "z500",
     urls = [base_url(init, step, b) + ".grib2" for b in ECM_BASES]
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".part")
+    used = set()                          # 実際に使った取得先（ログ用）
     try:
         with ThreadPoolExecutor(workers) as ex:
-            chunks = list(ex.map(lambda r: _get_range(urls, *r), ranges))
+            chunks = list(ex.map(lambda r: _get_range(urls, *r, used=used), ranges))
         with open(tmp, "wb") as f:
             for c in chunks:                  # ex.map は入力順に返すので offset 順に並ぶ
                 f.write(c)
         tmp.rename(dest)
+        print(f"  取得先 {dest.name}: {', '.join(sorted(used))}", flush=True)
         return dest
     except requests.RequestException as e:
         print(f"  ダウンロード失敗 {dest.name}: {e}")
